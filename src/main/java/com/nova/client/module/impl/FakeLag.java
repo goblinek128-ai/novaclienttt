@@ -26,7 +26,7 @@ public class FakeLag extends Module {
     private final BooleanSetting hostiles = add(new BooleanSetting("Hostiles", true));
     private final BooleanSetting players  = add(new BooleanSetting("Players", true));
 
-    public FakeLag() { super("FakeLag", Category.NETWORK); }
+    public FakeLag() { super("FakeLag", Category.NETWORK, "Delays outgoing packets, sends them in bursts"); }
 
     // ---- called from ClientConnectionMixin ----
     public static boolean shouldHold(Packet<?> p) {

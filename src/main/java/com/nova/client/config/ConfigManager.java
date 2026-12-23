@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Saves settings and keybinds. Enabled state is intentionally NOT persisted. */
+/** Saves settings and keybinds. Enabled state is only saved for modules with persist = true (HUD). */
 public final class ConfigManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -23,6 +23,7 @@ public final class ConfigManager {
         for (Module m : ModuleManager.MODULES) {
             JsonObject o = new JsonObject();
             o.addProperty("key", m.key);
+            if (m.persist) o.addProperty("enabled", m.isEnabled());
             JsonObject s = new JsonObject();
             for (Setting st : m.settings) s.add(st.name, st.save());
             o.add("settings", s);
@@ -40,6 +41,7 @@ public final class ConfigManager {
                 if (!root.has(m.name)) continue;
                 JsonObject o = root.getAsJsonObject(m.name);
                 if (o.has("key")) m.key = o.get("key").getAsInt();
+                if (m.persist && o.has("enabled")) m.setEnabled(o.get("enabled").getAsBoolean());
                 if (!o.has("settings")) continue;
                 JsonObject s = o.getAsJsonObject("settings");
                 for (Setting st : m.settings) {

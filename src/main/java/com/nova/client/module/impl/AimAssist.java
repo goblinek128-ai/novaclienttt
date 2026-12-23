@@ -14,13 +14,15 @@ public class AimAssist extends Module {
     private final NumberSetting range = add(new NumberSetting("Range", 4.5, 1.0, 8.0, 0.1));
     private final NumberSetting fov   = add(new NumberSetting("FOV", 90, 10, 360, 5));
     private final NumberSetting speed = add(new NumberSetting("Speed", 8, 1, 50, 1)); // % of remaining angle per tick
+    private final ModeSetting   bone  = add(new ModeSetting("Aim at", "Chest", "Head", "Chest", "Feet"));
     private final BooleanSetting vertical   = add(new BooleanSetting("Vertical", true));
     private final BooleanSetting onlyAttack = add(new BooleanSetting("Only on attack", true));
     private final BooleanSetting los        = add(new BooleanSetting("Need LOS", true));
     private final BooleanSetting hostiles   = add(new BooleanSetting("Hostiles", true));
     private final BooleanSetting players    = add(new BooleanSetting("Players", false));
+    private final BooleanSetting animals    = add(new BooleanSetting("Animals", false));
 
-    public AimAssist() { super("AimAssist", Category.COMBAT); }
+    public AimAssist() { super("AimAssist", Category.COMBAT, "Smoothly pulls your aim toward targets"); }
 
     @Override
     public void onFrame(float dt) {
@@ -34,12 +36,12 @@ public class AimAssist extends Module {
         boolean found = false;
 
         for (Entity e : mc.world.getEntities()) {
-            if (!Targets.valid(e, hostiles.get(), players.get())) continue;
+            if (!Targets.valid(e, hostiles.get(), players.get(), animals.get())) continue;
             LivingEntity le = (LivingEntity) e;
             if (p.distanceTo(le) > range.get()) continue;
             if (los.get() && !p.canSee(le)) continue;
 
-            float[] r = Targets.rotations(eye, Targets.chest(le));
+            float[] r = Targets.rotations(eye, Targets.aim(le, bone.get()));
             float dy = MathHelper.wrapDegrees(r[0] - p.getYaw());
             float dp = r[1] - p.getPitch();
             if (Math.abs(dy) > fov.get() / 2.0) continue;

@@ -12,21 +12,28 @@ public abstract class Module {
 
     public final String name;
     public final Category category;
+    public final String description;
     public final List<Setting> settings = new ArrayList<>();
     public int key = -1;
+    /** if true, the enabled state is saved to the config */
+    public boolean persist = false;
 
     private boolean enabled;
     private boolean keyDown;
 
-    protected Module(String name, Category category) {
+    protected Module(String name, Category category, String description) {
         this.name = name;
         this.category = category;
+        this.description = description;
     }
 
     protected <T extends Setting> T add(T s) { settings.add(s); return s; }
 
+    /** settings-only modules (like ClickGUI) return false */
+    public boolean toggleable() { return true; }
+
     public boolean isEnabled() { return enabled; }
-    public void toggle() { setEnabled(!enabled); }
+    public void toggle() { if (toggleable()) setEnabled(!enabled); }
 
     public void setEnabled(boolean v) {
         if (v == enabled) return;

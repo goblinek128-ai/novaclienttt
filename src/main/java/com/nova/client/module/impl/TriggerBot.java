@@ -13,13 +13,15 @@ import net.minecraft.util.hit.HitResult;
 public class TriggerBot extends Module {
     private final NumberSetting charge = add(new NumberSetting("Min charge", 0.9, 0.5, 1.0, 0.05));
     private final NumberSetting delay  = add(new NumberSetting("Delay (ms)", 0, 0, 500, 10));
-    private final BooleanSetting hostiles = add(new BooleanSetting("Hostiles", true));
-    private final BooleanSetting players  = add(new BooleanSetting("Players", false));
+    private final BooleanSetting hostiles   = add(new BooleanSetting("Hostiles", true));
+    private final BooleanSetting players    = add(new BooleanSetting("Players", false));
+    private final BooleanSetting animals    = add(new BooleanSetting("Animals", false));
+    private final BooleanSetting weaponOnly = add(new BooleanSetting("Weapon only", false));
 
     private boolean armed;
     private long readyAt;
 
-    public TriggerBot() { super("TriggerBot", Category.COMBAT); }
+    public TriggerBot() { super("TriggerBot", Category.COMBAT, "Attacks what your crosshair is on"); }
 
     @Override public void onDisable() { armed = false; }
 
@@ -27,11 +29,12 @@ public class TriggerBot extends Module {
     public void onTick() {
         ClientPlayerEntity p = mc.player;
         if (mc.currentScreen != null || mc.interactionManager == null || p.isUsingItem()) return;
+        if (weaponOnly.get() && !Targets.weapon(p)) { armed = false; return; }
 
         HitResult hit = mc.crosshairTarget;
         if (hit == null || hit.getType() != HitResult.Type.ENTITY) { armed = false; return; }
         Entity e = ((EntityHitResult) hit).getEntity();
-        if (!Targets.valid(e, hostiles.get(), players.get())) { armed = false; return; }
+        if (!Targets.valid(e, hostiles.get(), players.get(), animals.get())) { armed = false; return; }
 
         long now = System.currentTimeMillis();
         if (!armed) { armed = true; readyAt = now + (long) delay.get(); }

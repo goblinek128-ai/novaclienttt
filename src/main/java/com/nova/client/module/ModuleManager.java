@@ -17,6 +17,14 @@ public final class ModuleManager {
         MODULES.add(new AimAssist());
         MODULES.add(new TriggerBot());
         MODULES.add(new FakeLag());
+        MODULES.add(new HudModule());
+        MODULES.add(new ClickGuiModule());
+        get(HudModule.class).setEnabled(true);
+    }
+
+    public static <T extends Module> T get(Class<T> c) {
+        for (Module m : MODULES) if (c.isInstance(m)) return c.cast(m);
+        return null;
     }
 
     public static List<Module> in(Category c) {
