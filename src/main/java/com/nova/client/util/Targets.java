@@ -8,6 +8,8 @@ import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.tag.ItemTags;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 
 public final class Targets {
@@ -24,6 +26,16 @@ public final class Targets {
         if (animals && le instanceof AnimalEntity) return true;
         if (players && le instanceof PlayerEntity p) return !p.isSpectator();
         return false;
+    }
+
+    /** distance from the eyes of `from` to the closest point of `to`'s hitbox (what the server uses for reach) */
+    public static double reach(Entity from, Entity to) {
+        Vec3d eye = from.getEyePos();
+        Box b = to.getBoundingBox();
+        Vec3d c = new Vec3d(MathHelper.clamp(eye.x, b.minX, b.maxX),
+                            MathHelper.clamp(eye.y, b.minY, b.maxY),
+                            MathHelper.clamp(eye.z, b.minZ, b.maxZ));
+        return eye.distanceTo(c);
     }
 
     public static boolean weapon(PlayerEntity p) {

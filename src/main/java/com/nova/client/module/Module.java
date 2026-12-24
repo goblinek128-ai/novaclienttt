@@ -41,10 +41,15 @@ public abstract class Module {
         if (v) onEnable(); else onDisable();
     }
 
+    /** if true, the module is enabled only while its keybind is held */
+    public boolean holdToActivate() { return false; }
+
     public void pollKey(long window) {
         if (key < 0) { keyDown = false; return; }
         boolean now = InputUtil.isKeyPressed(window, key);
-        if (now && !keyDown) toggle();
+        if (holdToActivate()) {
+            if (now != isEnabled()) setEnabled(now);
+        } else if (now && !keyDown) toggle();
         keyDown = now;
     }
 
