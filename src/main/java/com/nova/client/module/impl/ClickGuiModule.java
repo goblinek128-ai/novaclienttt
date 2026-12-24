@@ -11,6 +11,8 @@ public class ClickGuiModule extends Module {
     public final NumberSetting  opacity    = add(new NumberSetting("Opacity", 0.94, 0.4, 1.0, 0.02));
     public final BooleanSetting animations = add(new BooleanSetting("Animations", true));
     public final NumberSetting  animSpeed  = add(new NumberSetting("Anim speed", 5, 1, 10, 1));
+    public final NumberSetting  radius     = add(new NumberSetting("Corner radius", 5, 0, 8, 1));
+    public final BooleanSetting glow       = add(new BooleanSetting("Window glow", true));
     public final BooleanSetting tooltips   = add(new BooleanSetting("Tooltips", true));
     public final BooleanSetting helpBar    = add(new BooleanSetting("Help bar", true));
 

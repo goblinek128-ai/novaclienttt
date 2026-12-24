@@ -16,7 +16,15 @@ public final class ModuleManager {
         MODULES.add(new KillAura());
         MODULES.add(new AimAssist());
         MODULES.add(new TriggerBot());
+        MODULES.add(new AutoTotem());
         MODULES.add(new FakeLag());
+        MODULES.add(new Sprint());
+        MODULES.add(new Speed());
+        MODULES.add(new Flight());
+        MODULES.add(new Esp());
+        MODULES.add(new Fullbright());
+        MODULES.add(new AutoRespawn());
+        MODULES.add(new DeathCoords());
         MODULES.add(new HudModule());
         MODULES.add(new ClickGuiModule());
         get(HudModule.class).setEnabled(true);
