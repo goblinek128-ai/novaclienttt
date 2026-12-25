@@ -26,4 +26,3 @@ jobs:
         with:
           name: novaclient-jar
           path: build/libs/novaclient-1.0.0.jar
-        
